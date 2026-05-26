@@ -1,5 +1,6 @@
 package com.defragler.fixiqo.views.controllers.windows;
 
+import com.defragler.fixiqo.annotaions.Inject;
 import com.defragler.fixiqo.entities.*;
 import com.defragler.fixiqo.entities.contexts.*;
 import com.defragler.fixiqo.exceptions.*;
@@ -7,6 +8,7 @@ import com.defragler.fixiqo.exceptions.enums.*;
 import com.defragler.fixiqo.services.*;
 import com.defragler.fixiqo.services.enums.*;
 import com.defragler.fixiqo.services.interfaces.*;
+import com.defragler.fixiqo.utilities.LocalizationBinder;
 import com.defragler.fixiqo.views.controllers.*;
 import com.defragler.fixiqo.views.windows.*;
 
@@ -21,6 +23,9 @@ import javafx.scene.layout.*;
 import javafx.animation.*;
 
 public class RegistrationWindowController extends ControllerBase {
+    @Inject
+    private LocalizationBinder localizationBinder;
+    
     @FXML
     private StackPane root;
 
@@ -52,6 +57,7 @@ public class RegistrationWindowController extends ControllerBase {
         modalService = new ModalService(root, new ControllerFactory(context));
         verificationService = context.get(IVerificationService.class);
         validationService = context.get(IValidationService.class);
+        localizationBinder.bind(this);
 
         fieldsValidation();
         errorAnimations();

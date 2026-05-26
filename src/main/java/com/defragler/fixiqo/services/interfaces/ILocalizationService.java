@@ -4,39 +4,25 @@ import java.util.*;
 import javafx.beans.property.*;
 
 /**
- * Interface for localization service in JavaFX applications.
- * Provides dynamic language switching and binding support for FXML elements.
+ * JavaFX-aware localization service with runtime locale switching and binding support.
+ *
+ * <p>Key characteristics:
+ * <ul>
+ *     <li>Uses .properties-based ResourceBundle system</li>
+ *     <li>Supports lazy loading of locale resources</li>
+ *     <li>Provides JavaFX observable StringProperty bindings</li>
+ *     <li>Ensures safe fallback resolution</li>
+ * </ul>
  */
 public interface ILocalizationService {
-    /**
-     * Returns a StringProperty for the given localization key.
-     * The property automatically updates when the language changes.
-     *
-     * @param key the localization key
-     * @return a StringProperty that can be bound in FXML
-     */
+
     StringProperty getStringProperty(String key);
 
-    /**
-     * Returns the localized text for the given key.
-     *
-     * @param key the localization key
-     * @return localized text
-     */
     String get(String key);
 
-    /**
-     * Sets the current locale of the application.
-     * All bound properties are automatically updated.
-     *
-     * @param locale the new locale
-     */
+    Set<Locale> getSupportedLocales();
+
     void setLocale(Locale locale);
 
-    /**
-     * Returns the current locale of the application.
-     *
-     * @return current locale
-     */
     Locale getLocale();
 }

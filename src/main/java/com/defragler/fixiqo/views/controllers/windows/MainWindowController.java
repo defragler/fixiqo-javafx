@@ -1,5 +1,6 @@
 package com.defragler.fixiqo.views.controllers.windows;
 
+import com.defragler.fixiqo.annotaions.Inject;
 import com.defragler.fixiqo.entities.*;
 import com.defragler.fixiqo.entities.contexts.*;
 import com.defragler.fixiqo.entities.contexts.client.*;
@@ -25,6 +26,8 @@ import javafx.scene.shape.*;
 import javafx.util.*;
 
 public class MainWindowController extends ControllerBase {
+    @Inject
+    private LocalizationBinder localizationBinder;
 
     @FXML
     private StackPane root;
@@ -118,6 +121,7 @@ public class MainWindowController extends ControllerBase {
 
         modalService = new ModalService(root, new ControllerFactory(context));
         navigationService = new NavigationService(contentPane, new ControllerFactory(context));
+        localizationBinder.bind(this);
         
         setupAvatarClip();
         

@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import atlantafx.base.controls.ToggleSwitch?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ToggleButton?>
 
 <AnchorPane prefHeight="680.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/25"
   xmlns:fx="http://javafx.com/fxml/1"
   fx:controller="com.defragler.fixiqo.views.controllers.pages.SettingsPageController">
-  <Label>SETTINGS PAGE</Label>
 
   <!-- Page Content -->
   <GridPane hgap="5.0" vgap="5.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
@@ -24,5 +29,30 @@
       <RowConstraints vgrow="ALWAYS"/>
       <RowConstraints vgrow="ALWAYS"/>
     </rowConstraints>
+
+    <VBox fillWidth="false" spacing="20.0">
+      <!-- Language -->
+      <VBox alignment="CENTER_LEFT" fillWidth="false" spacing="2.0">
+        <Label alignment="CENTER" opacity="0.5" text="Language"/>
+        <ComboBox fx:id="languageField" promptText="Language"/>
+      </VBox>
+
+      <!-- Theme -->
+      <VBox alignment="CENTER_LEFT" fillWidth="false" spacing="2.0">
+        <Label alignment="CENTER" opacity="0.5" text="Theme"/>
+        <HBox alignment="CENTER_LEFT">
+          <ToggleButton fx:id="lightThemeButton" text="Light" styleClass="left-pill"/>
+          <ToggleButton fx:id="autoThemeButton" text="Auto" styleClass="center-pill" selected="true"/>
+          <ToggleButton fx:id="darkThemeButton" text="Dark" styleClass="right-pill"/>
+        </HBox>
+      </VBox>
+
+      <!-- Account -->
+      <VBox alignment="CENTER_LEFT" fillWidth="false" spacing="2.0">
+        <Label alignment="CENTER" opacity="0.5" text="Account"/>
+        <Button styleClass="danger" mnemonicParsing="false" onAction="#logout" prefWidth="100.0" text="Logout"/>
+        <ToggleSwitch fx:id="autologinToggle" selected="true" text="Auto-login"/>
+      </VBox>
+    </VBox>
   </GridPane>
 </AnchorPane>

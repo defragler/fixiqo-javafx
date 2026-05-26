@@ -4,8 +4,6 @@ target/
 !**/src/test/**/target/
 .kotlin
 .env
-Database.db
-Session.json
 
 ### IntelliJ IDEA ###
 .idea/modules.xml

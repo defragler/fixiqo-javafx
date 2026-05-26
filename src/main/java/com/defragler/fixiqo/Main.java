@@ -13,11 +13,9 @@ import com.defragler.fixiqo.utilities.*;
 import com.defragler.fixiqo.views.controllers.*;
 import com.defragler.fixiqo.views.windows.*;
 
-import atlantafx.base.theme.*;
-import com.jthemedetecor.*;
-
 import java.io.*;
 import java.sql.*;
+import java.util.*;
 import javafx.application.*;
 import javafx.stage.*;
 
@@ -53,11 +51,20 @@ public class Main extends Application {
         context.registerSingleton(IOptionRepository.class, () -> new OptionRepository(context.get(IDatabaseService.class)));
 
         // Basic Services
-        context.registerSingleton(IDatabaseService.class, () -> new DatabaseService(System.getenv("DB_PATH")));
+        context.registerSingleton(IDatabaseService.class, () -> new DatabaseService(PlatformPathResolver.getDatabasePath().toString()));
         context.registerSingleton(Initializer.class, () -> new InitializerService(context.get(IDatabaseService.class)));
         context.registerSingleton(ISessionService.class, () -> new SessionService(context, context.get(IUserService.class)));
         context.registerSingleton(ICommunicationService.class, () -> context.get(CommunicationService.class));
-        context.registerSingleton(ILocalizationService.class, () -> context.get(LocalizationService.class));
+        context.registerSingleton(ILocalizationService.class, () -> {
+            Map<Locale, String> locales = new HashMap<>();
+
+            locales.put(Locale.ENGLISH, "/i18n/messages_en.properties");
+            locales.put(Locale.GERMAN, "/i18n/messages_de.properties");
+            locales.put(new Locale("uk"), "/i18n/messages_uk.properties");
+            locales.put(new Locale("sk"), "/i18n/messages_sk.properties");
+
+            return new LocalizationService(Locale.ENGLISH, locales);
+        });
         context.registerSingleton(IEncryptionService.class, () -> context.get(EncryptionService.class));
         context.registerSingleton(IValidationService.class, () -> context.get(ValidationService.class));
         context.registerSingleton(INavigationService.class, () -> context.get(NavigationService.class));
@@ -92,13 +99,18 @@ public class Main extends Application {
     public void start(Stage stage) throws IOException {
         Platform.runLater(() -> {
             context.get(Initializer.class).initialize();
+            var sessionService = context.get(ISessionService.class);
             var themeService = context.get(IThemeService.class);
 
             themeService.loadTheme();
             themeService.applyCurrentTheme();
             
             try {
-                new LoginWindow(context).start(stage);
+                if (sessionService.tryAutoLogin()) {
+                    new MainWindow(context).start(stage);
+                } else {
+                    new LoginWindow(context).start(stage);
+                }
             } catch (IOException e) {
                 e.printStackTrace();
                 Platform.exit();

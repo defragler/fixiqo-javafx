@@ -10,9 +10,24 @@ import javafx.scene.control.*;
 import javafx.scene.text.*;
 
 /**
- * Utility class to automatically bind annotated JavaFX fields to localization properties.
- * <p>
- * This class is final and cannot be extended.
+ * Reflection-based utility for automatic JavaFX localization binding.
+ *
+ * <p>This binder scans controller fields annotated with {@link Localized}
+ * and binds UI properties to {@link ILocalizationService} values.
+ *
+ * <p>Supported controls:
+ * <ul>
+ *     <li>{@link javafx.scene.control.Labeled} → textProperty()</li>
+ *     <li>{@link javafx.scene.control.TextInputControl} → promptTextProperty()</li>
+ *     <li>{@link javafx.scene.text.Text} → textProperty()</li>
+ * </ul>
+ *
+ * <p>Limitations:
+ * <ul>
+ *     <li>Binding is one-time and not re-scanned dynamically</li>
+ *     <li>Unsupported node types throw {@link UtilityException}</li>
+ *     <li>Relies on reflection and requires accessible fields</li>
+ * </ul>
  */
 public final class LocalizationBinder {
 
@@ -56,7 +71,7 @@ public final class LocalizationBinder {
                     }
 
                 } catch (IllegalAccessException e) {
-                    e.printStackTrace();
+                    throw new UtilityException(ExceptionLevel.ERROR, "Localization binding failed", e);
                 }
             }
         }

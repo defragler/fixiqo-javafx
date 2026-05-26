@@ -22,18 +22,18 @@ import javafx.stage.*;
  * automatic login restoration.</p>
  */
 public class SessionService implements ISessionService {
-    private static final String SESSION_FILE = System.getenv("SESSION_PATH");
+    private final String SESSION_FILE;
 
     private final ApplicationContext context;
     private SessionContext currentSession;
-    
+
     private final IUserService userService;
     private final JsonFileHandler jsonHandler;
 
-    public SessionService(ApplicationContext context,
-          IUserService userService) {
+    public SessionService(ApplicationContext context, IUserService userService) {
         this.context = context;
         this.userService = userService;
+        this.SESSION_FILE = PlatformPathResolver.getSessionPath().toString();
         this.jsonHandler = new JsonFileHandler(SESSION_FILE);
     }
 

@@ -1,9 +1,11 @@
 package com.defragler.fixiqo.views.controllers.windows;
 
+import com.defragler.fixiqo.annotaions.*;
 import com.defragler.fixiqo.exceptions.*;
 import com.defragler.fixiqo.exceptions.enums.*;
 import com.defragler.fixiqo.services.*;
 import com.defragler.fixiqo.services.interfaces.*;
+import com.defragler.fixiqo.utilities.*;
 import com.defragler.fixiqo.views.controllers.*;
 import com.defragler.fixiqo.views.windows.*;
 
@@ -17,15 +19,23 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
 public class LoginWindowController extends ControllerBase {
+    @Inject
+    private LocalizationBinder localizationBinder;
+    
     @FXML
     private StackPane root;
 
+    @Localized("login-window.username-field")
     @FXML
     private TextField usernameField;
+
+    @Localized("login-window.password-field")
     @FXML
     private PasswordField passwordField;
     @FXML
     private Label errorLabel;
+
+    @Localized("login-window.login-button")
     @FXML
     private Button signInButton;
 
@@ -42,10 +52,11 @@ public class LoginWindowController extends ControllerBase {
         if (root == null) {
             throw new ControllerException(ExceptionLevel.WARNING,"root was not injected from FXML");
         }
-        
+
         modalService = new ModalService(root, new ControllerFactory(context));
         authenticationService = context.get(IAuthenticationService.class);
         sessionService = context.get(ISessionService.class);
+        localizationBinder.bind(this);
         
         fieldsValidation();
         errorAnimations();

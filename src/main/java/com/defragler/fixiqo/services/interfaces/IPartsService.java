@@ -29,9 +29,9 @@ public interface IPartsService {
     Optional<Part> getById(long id);
 
     /**
-     * Retrieves a specific spare part by its unique identifier.
+     * Retrieves a specific spare part by request.
      *
-     * @param id the unique identifier of the part
+     * @param requestId the unique identifier of the part
      * @return an {@link Optional} containing the part if found,
      *         or {@link Optional#empty()} otherwise
      */

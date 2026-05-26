@@ -57,14 +57,13 @@ public class CommunicationService implements ICommunicationService {
     @Override
     public void sendVerificationCode(String target, String code, VerificationType type) {
         switch (type) {
-            case EMAIL -> sendVerificationEmail(target, code);
-            case PHONE -> sendVerificationSms(target, code);
+            case EMAIL -> sendVerificationEmailAsync(target, code);
+            case PHONE -> sendVerificationSmsAsync(target, code);
         }
     }
 
     // ---------------- EMAIL ----------------
     private void sendVerificationEmailAsync(String to, String code) {
-
         CompletableFuture.runAsync(() -> {
             try {
                 sendVerificationEmail(to, code);
@@ -130,6 +129,16 @@ public class CommunicationService implements ICommunicationService {
     }
 
     // ---------------- SMS ----------------
+    private void sendVerificationSmsAsync(String phone, String code) {
+        CompletableFuture.runAsync(() -> {
+            try {
+                sendVerificationSms(phone, code);
+            } catch (Exception e) {
+                throw new ServiceException(ExceptionLevel.ERROR,"Failed to send email");
+            }
+        }, executor);
+    }
+    
     /**
      * Stub implementation for SMS delivery — prints code to console for development/testing.
      *
