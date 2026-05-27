@@ -1,9 +1,12 @@
 package com.defragler.fixiqo.views.controllers.pages;
 
+import com.defragler.fixiqo.annotaions.Inject;
+import com.defragler.fixiqo.annotaions.Localized;
 import com.defragler.fixiqo.entities.*;
 import com.defragler.fixiqo.entities.contexts.employee.EmployeesPageContext;
 import com.defragler.fixiqo.entities.enums.*;
 import com.defragler.fixiqo.services.interfaces.*;
+import com.defragler.fixiqo.utilities.LocalizationBinder;
 import com.defragler.fixiqo.views.controllers.*;
 
 import javafx.application.Platform;
@@ -14,26 +17,70 @@ import javafx.fxml.*;
 import javafx.scene.control.*;
 
 public class EmployeesPageController extends ControllerBase implements IRoutable<EmployeesPageContext> {
+    @Inject
+    private LocalizationBinder localizationBinder;
+
+    @Localized("employees-page.add-button")
+    @FXML
+    private Button addButton;
+
+    @Localized("employees-page.edit-button")
+    @FXML
+    private Button editButton;
+
+    @Localized("employees-page.delete-button")
+    @FXML
+    private Button deleteButton;
+
+    @Localized("employees-page.search-field")
     @FXML
     private TextField searchField;
+
+    @Localized("employees-page.search-button")
+    @FXML
+    private Button searchButton;
     
     @FXML
     private TabPane roleTabs;
+
+    @Localized("employees-page.tab-all")
     @FXML
     private Tab tabAll;
+
+    @Localized("employees-page.tab-administrators")
     @FXML
     private Tab tabAdministrators;
+
+    @Localized("employees-page.tab-managers")
     @FXML
     private Tab tabManagers;
+
+    @Localized("employees-page.tab-employees")
     @FXML
     private Tab tabEmployees;
 
-    @FXML private TableView<User> employeesTable;
-    @FXML private TableColumn<User, Long> employeeIdColumn;
-    @FXML private TableColumn<User, String> employeeUsernameColumn;
-    @FXML private TableColumn<User, String> employeeEmailColumn;
-    @FXML private TableColumn<User, String> employeeRoleColumn;
-    @FXML private TableColumn<User, String> employeeStatusColumn;
+    @FXML
+    private TableView<User> employeesTable;
+
+    @Localized("employees-page.table-employee-id-column")
+    @FXML
+    private TableColumn<User, Long> employeeIdColumn;
+
+    @Localized("employees-page.table-employee-username-column")
+    @FXML
+    private TableColumn<User, String> employeeUsernameColumn;
+
+    @Localized("employees-page.table-employee-email-column")
+    @FXML
+    private TableColumn<User, String> employeeEmailColumn;
+
+    @Localized("employees-page.table-employee-role-column")
+    @FXML
+    private TableColumn<User, String> employeeRoleColumn;
+
+    @Localized("employees-page.table-employee-status-column")
+    @FXML
+    private TableColumn<User, String> employeeStatusColumn;
 
     private IUserService userService;
 
@@ -45,6 +92,7 @@ public class EmployeesPageController extends ControllerBase implements IRoutable
     @Override
     protected void onInit() {
         userService = context.get(IUserService.class);
+        localizationBinder.bind(this);
 
         initTable();
         loadData();

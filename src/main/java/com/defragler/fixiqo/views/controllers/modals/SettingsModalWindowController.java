@@ -1,7 +1,9 @@
 package com.defragler.fixiqo.views.controllers.modals;
 
+import com.defragler.fixiqo.annotaions.*;
 import com.defragler.fixiqo.services.enums.*;
 import com.defragler.fixiqo.services.interfaces.*;
+import com.defragler.fixiqo.utilities.*;
 import com.defragler.fixiqo.views.controllers.*;
 
 import java.util.*;
@@ -10,15 +12,36 @@ import javafx.fxml.*;
 import javafx.scene.control.*;
 
 public class SettingsModalWindowController extends ControllerBase implements IModal {
+    @Inject
+    private LocalizationBinder localizationBinder;
+    
+    @Localized("settings-modal-window.language-field")
+    @FXML
+    private Label languageLabel;
+
+    @Localized("settings-modal-window.language-field")
     @FXML
     private ComboBox<Locale> languageField;
+    
+    @Localized("settings-modal-window.theme-label")
+    @FXML
+    private Label themeLabel;
 
+    @Localized("settings-modal-window.theme-switch-light")
     @FXML
     private ToggleButton lightThemeButton;
+
+    @Localized("settings-modal-window.theme-switch-auto")
     @FXML
     private ToggleButton autoThemeButton;
+
+    @Localized("settings-modal-window.theme-switch-dark")
     @FXML
     private ToggleButton darkThemeButton;
+
+    @Localized("settings-modal-window.save-button")
+    @FXML
+    private Button saveButton;
 
     private IThemeService themeService;
     private ILocalizationService localizationService;
@@ -45,6 +68,7 @@ public class SettingsModalWindowController extends ControllerBase implements IMo
     protected void onInit() {
         themeService = context.get(IThemeService.class);
         localizationService = context.get(ILocalizationService.class);
+        localizationBinder.bind(this);
 
         themeGroup = new ToggleGroup();
 

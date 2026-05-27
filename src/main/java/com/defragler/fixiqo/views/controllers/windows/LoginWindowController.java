@@ -25,19 +25,40 @@ public class LoginWindowController extends ControllerBase {
     @FXML
     private StackPane root;
 
+    @Localized("login-window.welcome-message")
+    @FXML
+    private Label welcomeHeader;
+
+    @Localized("login-window.username-field")
+    @FXML
+    private Label usernameLabel;
+
     @Localized("login-window.username-field")
     @FXML
     private TextField usernameField;
 
     @Localized("login-window.password-field")
     @FXML
+    private Label passwordLabel;
+
+    @Localized("login-window.password-field")
+    @FXML
     private PasswordField passwordField;
+    
     @FXML
     private Label errorLabel;
 
     @Localized("login-window.login-button")
     @FXML
     private Button signInButton;
+
+    @Localized("login-window.registration-label")
+    @FXML
+    private Label registrationLabel;
+
+    @Localized("login-window.registration-hyperlink")
+    @FXML
+    private Hyperlink registrationHyperlink;
 
     private IModalService modalService;
     private IAuthenticationService authenticationService;

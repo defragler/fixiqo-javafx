@@ -29,17 +29,17 @@
       <RowConstraints vgrow="ALWAYS"/>
     </rowConstraints>
 
-    <Label opacity="0.5" text="About program"/>
-    <TextArea editable="false" styleClass="info-area"
+    <Label fx:id="aboutProgramLabel" opacity="0.5" text="About program"/>
+    <TextArea fx:id="aboutProgramDescription" editable="false" styleClass="info-area"
       text="Fixiqo — Smart Repair Management for Modern Service Centers&#10;&#10;Fixiqo is a powerful and intuitive system designed to transform how service centers manage device repairs. Built with a focus on clarity, speed, and efficiency, Fixiqo helps teams stay organized, reduce manual work, and deliver better service to their clients.&#10;&#10;🚀 All-in-One Workflow&#10;From the moment a device is received to the final delivery, Fixiqo keeps every step under control. Create, track, and update repair requests with ease — all in one centralized platform.&#10;&#10;👥 Client Management Made Simple&#10;Access customer information instantly, maintain clean records, and provide a more personalized service experience. No more scattered data or repetitive input.&#10;&#10;🛠 Efficient Team Coordination&#10;Assign tasks, manage responsibilities, and ensure every team member knows exactly what to do. Fixiqo improves collaboration and reduces miscommunication.&#10;&#10;📊 Clear Status Tracking&#10;Stay informed at every stage of the repair process. Structured statuses allow you to monitor progress, identify bottlenecks, and keep clients updated.&#10;&#10;🔐 Secure &amp; Role-Based Access&#10;Control who can view and edit data with flexible permission levels, ensuring both security and accountability.&#10;&#10;🎯 Designed for Productivity&#10;With a clean, user-friendly interface, Fixiqo minimizes distractions and helps your team focus on what matters most — getting the job done efficiently.&#10;&#10;⚙️ Built for Growth&#10;Fixiqo is designed with scalability in mind, allowing your system to evolve as your business expands.&#10;&#10;Fixiqo is not just a tool — it's your reliable partner in delivering fast, organized, and professional repair services.&#10;"
       wrapText="true" GridPane.rowIndex="1" GridPane.rowSpan="3"/>
 
     <Separator orientation="VERTICAL" prefHeight="200.0" GridPane.columnIndex="1"
       GridPane.rowSpan="4"/>
 
-    <Label opacity="0.5" text="Version" GridPane.columnIndex="2"/>
+    <Label fx:id="versionLabel" opacity="0.5" text="Version" GridPane.columnIndex="2"/>
 
-    <Label opacity="0.5" text="Links" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+    <Label fx:id="linksLabel" opacity="0.5" text="Links" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
     <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="3">
       <Hyperlink onAction="#openGitHub" text="GitHub"/>
       <Hyperlink onAction="#openInstagram" text="Instagram"/>

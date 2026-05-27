@@ -36,13 +36,13 @@
 
     <!-- Verification Code -->
     <VBox alignment="CENTER_LEFT" spacing="2.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
-      <Label alignment="CENTER" text="Verification code"/>
+      <Label fx:id="codeLabel" alignment="CENTER" text="Verification code"/>
       <TextField fx:id="codeField" promptText="Code"/>
     </VBox>
 
     <!-- Verification button -->
     <VBox alignment="CENTER" spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
-      <Button alignment="CENTER" contentDisplay="CENTER" defaultButton="true"
+      <Button fx:id="confirmButton" alignment="CENTER" contentDisplay="CENTER" defaultButton="true"
         mnemonicParsing="false" onAction="#confirm" prefWidth="125.0" text="Confirm"
         textAlignment="CENTER"/>
       <Hyperlink fx:id="resendLink" onAction="#resendCode" text="Resend code">

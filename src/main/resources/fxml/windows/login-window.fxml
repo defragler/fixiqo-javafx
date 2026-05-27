@@ -36,18 +36,18 @@
       </rowConstraints>
 
       <!-- Welcome message -->
-      <Label alignment="CENTER" styleClass="label-header" text="Welcome!" GridPane.columnSpan="3"
+      <Label fx:id="welcomeHeader" alignment="CENTER" styleClass="label-header" text="Welcome!" GridPane.columnSpan="3"
         GridPane.halignment="CENTER"/>
 
       <!-- Main -->
       <VBox alignment="CENTER" fillWidth="false" spacing="15.0" GridPane.columnIndex="1"
         GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
         <VBox alignment="CENTER_LEFT" spacing="2.0">
-          <Label alignment="CENTER" text="Username"/>
+          <Label fx:id="usernameLabel" alignment="CENTER" text="Username"/>
           <TextField fx:id="usernameField" promptText="Username"/>
         </VBox>
         <VBox alignment="CENTER_LEFT" spacing="2.0">
-          <Label text="Password"/>
+          <Label fx:id="passwordLabel" text="Password"/>
           <PasswordField fx:id="passwordField" promptText="Password"/>
         </VBox>
         <Label fx:id="errorLabel" alignment="CENTER" contentDisplay="CENTER" opacity="0"
@@ -60,8 +60,8 @@
           mnemonicParsing="false" onAction="#login" styleClass="control" text="Sign in"
           textAlignment="CENTER"/>
         <HBox alignment="CENTER" prefWidth="200.0" spacing="5.0">
-          <Label styleClass="label-misc" text="Don`t have account?"/>
-          <Hyperlink onAction="#openRegistrationWindow" styleClass="label-misc" text="Sign up"/>
+          <Label fx:id="registrationLabel" styleClass="label-misc" text="Don`t have account?"/>
+          <Hyperlink fx:id="registrationHyperlink" onAction="#openRegistrationWindow" styleClass="label-misc" text="Sign up"/>
         </HBox>
       </VBox>
 

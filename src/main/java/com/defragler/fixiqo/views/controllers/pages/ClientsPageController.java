@@ -1,11 +1,13 @@
 package com.defragler.fixiqo.views.controllers.pages;
 
+import com.defragler.fixiqo.annotaions.*;
 import com.defragler.fixiqo.entities.*;
 import com.defragler.fixiqo.entities.contexts.client.*;
 import com.defragler.fixiqo.services.interfaces.*;
+import com.defragler.fixiqo.utilities.*;
 import com.defragler.fixiqo.views.controllers.*;
 
-import javafx.application.Platform;
+import javafx.application.*;
 import javafx.beans.property.*;
 import javafx.collections.*;
 import javafx.collections.transformation.*;
@@ -13,15 +15,41 @@ import javafx.fxml.*;
 import javafx.scene.control.*;
 
 public class ClientsPageController extends ControllerBase implements IRoutable<ClientsPageContext> {
+    @Inject
+    private LocalizationBinder localizationBinder;
+    
+    @Localized("clients-page.add-button")
+    @FXML
+    private Button addButton;
+
+    @Localized("clients-page.edit-button")
+    @FXML
+    private Button editButton;
+
+    @Localized("clients-page.delete-button")
+    @FXML
+    private Button deleteButton;
+
+    @Localized("clients-page.search-field")
     @FXML
     private TextField searchField;
 
+    @Localized("clients-page.search-button")
+    @FXML
+    private Button searchButton;
+    
     @FXML
     private TableView<Client> clientsTable;
+
+    @Localized("clients-page.table-client-id-column")
     @FXML
     private TableColumn<Client, Long> clientsIdColumn;
+
+    @Localized("clients-page.table-client-name-column")
     @FXML
     private TableColumn<Client, String> clientsNameColumn;
+
+    @Localized("clients-page.table-client-number-column")
     @FXML
     private TableColumn<Client, String> clientsPhoneColumn;
 
@@ -35,6 +63,7 @@ public class ClientsPageController extends ControllerBase implements IRoutable<C
     @Override
     protected void onInit() {
         clientsService = context.get(IClientsService.class);
+        localizationBinder.bind(this);
 
         initTable();
         loadData();

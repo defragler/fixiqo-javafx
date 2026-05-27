@@ -28,22 +28,22 @@
     <!-- Control Panel -->
     <HBox alignment="CENTER_RIGHT" spacing="5.0">
       <HBox alignment="CENTER_RIGHT" spacing="2.0">
-        <Button mnemonicParsing="false" text="Add"/>
-        <Button mnemonicParsing="false" text="Edit"/>
-        <Button mnemonicParsing="false" text="Delete"/>
+        <Button fx:id="addButton" mnemonicParsing="false" text="Add"/>
+        <Button fx:id="editButton" mnemonicParsing="false" text="Edit"/>
+        <Button fx:id="deleteButton" mnemonicParsing="false" text="Delete"/>
       </HBox>
       <HBox spacing="2.0">
         <TextField fx:id="searchField" promptText="Search"/>
-        <Button mnemonicParsing="false" text="Search"/>
+        <Button fx:id="searchButton" mnemonicParsing="false" text="Search"/>
       </HBox>
     </HBox>
 
     <!-- Table -->
     <TreeTableView fx:id="storageTable" prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="1">
       <columns>
-        <TreeTableColumn prefWidth="75.0" text="Type"/>
-        <TreeTableColumn prefWidth="75.0" text="Name"/>
-        <TreeTableColumn prefWidth="75.0" text="Price"/>
+        <TreeTableColumn fx:id="tableTypeColumn" prefWidth="75.0" text="Type"/>
+        <TreeTableColumn fx:id="tableNameColumn" prefWidth="75.0" text="Name"/>
+        <TreeTableColumn fx:id="tablePriceColumn" prefWidth="75.0" text="Price"/>
       </columns>
     </TreeTableView>
 

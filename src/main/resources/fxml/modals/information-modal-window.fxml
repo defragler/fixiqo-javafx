@@ -39,13 +39,13 @@
     </VBox>
 
     <!-- Application Description -->
-    <Label contentDisplay="CENTER" prefWidth="230.0"
+    <Label fx:id="descriptionLabel" contentDisplay="CENTER" prefWidth="230.0"
       text="Fixiqo is a modern UI-based system designed for service centers. It streamlines and automates the entire device repair workflow, including request management, client tracking, and staff coordination. With an intuitive interface and structured data handling, Fixiqo helps improve efficiency, reduce errors, and simplify daily operations."
       textAlignment="CENTER" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
 
     <!-- Additional Links -->
     <VBox alignment="TOP_CENTER" GridPane.columnIndex="1" GridPane.rowIndex="2">
-      <Label opacity="0.5" text="Additional links"/>
+      <Label fx:id="linksLabel" opacity="0.5" text="Additional links"/>
       <HBox alignment="TOP_CENTER" spacing="5.0">
         <Hyperlink text="GitHub" onAction="#openGitHub"/>
         <Hyperlink text="Instagram" onAction="#openInstagram"/>

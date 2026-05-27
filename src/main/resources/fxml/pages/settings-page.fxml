@@ -33,13 +33,13 @@
     <VBox fillWidth="false" spacing="20.0">
       <!-- Language -->
       <VBox alignment="CENTER_LEFT" fillWidth="false" spacing="2.0">
-        <Label alignment="CENTER" opacity="0.5" text="Language"/>
+        <Label fx:id="languageLabel" alignment="CENTER" opacity="0.5" text="Language"/>
         <ComboBox fx:id="languageField" promptText="Language"/>
       </VBox>
 
       <!-- Theme -->
       <VBox alignment="CENTER_LEFT" fillWidth="false" spacing="2.0">
-        <Label alignment="CENTER" opacity="0.5" text="Theme"/>
+        <Label fx:id="themeLabel" alignment="CENTER" opacity="0.5" text="Theme"/>
         <HBox alignment="CENTER_LEFT">
           <ToggleButton fx:id="lightThemeButton" text="Light" styleClass="left-pill"/>
           <ToggleButton fx:id="autoThemeButton" text="Auto" styleClass="center-pill" selected="true"/>
@@ -49,8 +49,8 @@
 
       <!-- Account -->
       <VBox alignment="CENTER_LEFT" fillWidth="false" spacing="2.0">
-        <Label alignment="CENTER" opacity="0.5" text="Account"/>
-        <Button styleClass="danger" mnemonicParsing="false" onAction="#logout" prefWidth="100.0" text="Logout"/>
+        <Label fx:id="accountLabel" alignment="CENTER" opacity="0.5" text="Account"/>
+        <Button fx:id="logoutButton" styleClass="danger" mnemonicParsing="false" onAction="#logout" prefWidth="100.0" text="Logout"/>
         <ToggleSwitch fx:id="autologinToggle" selected="true" text="Auto-login"/>
       </VBox>
     </VBox>

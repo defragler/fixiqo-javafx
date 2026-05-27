@@ -1,9 +1,12 @@
 package com.defragler.fixiqo.views.controllers.pages;
 
+import com.defragler.fixiqo.annotaions.Inject;
+import com.defragler.fixiqo.annotaions.Localized;
 import com.defragler.fixiqo.entities.*;
 import com.defragler.fixiqo.entities.contexts.request.*;
 import com.defragler.fixiqo.entities.enums.*;
 import com.defragler.fixiqo.services.interfaces.*;
+import com.defragler.fixiqo.utilities.LocalizationBinder;
 import com.defragler.fixiqo.views.controllers.*;
 
 import java.time.*;
@@ -16,40 +19,88 @@ import javafx.fxml.*;
 import javafx.scene.control.*;
 
 public class RequestsPageController extends ControllerBase implements IRoutable<RequestsPageContext> {
+    @Inject
+    private LocalizationBinder localizationBinder;
+
+    @Localized("requests-page.add-button")
+    @FXML
+    private Button addButton;
+
+    @Localized("requests-page.edit-button")
+    @FXML
+    private Button editButton;
+
+    @Localized("requests-page.delete-button")
+    @FXML
+    private Button deleteButton;
+
+    @Localized("requests-page.search-field")
     @FXML
     private TextField searchField;
 
+    @Localized("requests-page.search-button")
+    @FXML
+    private Button searchButton;
+
     @FXML
     private TabPane statusTabs;
+
+    @Localized("requests-page.tab-all")
     @FXML
     private Tab tabAll;
+
+    @Localized("requests-page.tab-accepted")
     @FXML
     private Tab tabAccepted;
+
+    @Localized("requests-page.tab-waiting-parts")
     @FXML
     private Tab tabWaiting;
+
+    @Localized("requests-page.tab-in-progress")
     @FXML
     private Tab tabInProgress;
+
+    @Localized("requests-page.tab-completed")
     @FXML
     private Tab tabCompleted;
+
+    @Localized("requests-page.tab-issued")
     @FXML
     private Tab tabIssued;
+
+    @Localized("requests-page.tab-returned")
     @FXML
     private Tab tabReturned;
 
     @FXML
     private TableView<Request> requestsTable;
+
+    @Localized("requests-page.table-request-id-column")
     @FXML
     private TableColumn<Request, Long> requestsIdColumn;
+
+    @Localized("requests-page.table-request-client-column")
     @FXML
     private TableColumn<Request, String> requestsClientColumn;
+
+    @Localized("requests-page.table-request-manufacturer-column")
     @FXML
     private TableColumn<Request, String> requestsBrandColumn;
+
+    @Localized("requests-page.table-request-model-column")
     @FXML
     private TableColumn<Request, String> requestsModelColumn;
+
+    @Localized("requests-page.table-request-status-column")
     @FXML
     private TableColumn<Request, String> requestsStatusColumn;
+
+    @Localized("requests-page.table-request-received-column")
     @FXML
     private TableColumn<Request, String> requestsReceivedColumn;
+
+    @Localized("requests-page.table-request-issued-column")
     @FXML
     private TableColumn<Request, String> requestsIssuedColumn;
 
@@ -69,6 +120,7 @@ public class RequestsPageController extends ControllerBase implements IRoutable<
         requestsService = context.get(IRequestsService.class);
         clientsService = context.get(IClientsService.class);
         deviceService = context.get(IDeviceService.class);
+        localizationBinder.bind(this);
 
         initTable();
         loadData();

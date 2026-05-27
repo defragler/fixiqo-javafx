@@ -1,11 +1,13 @@
 package com.defragler.fixiqo.views.controllers.modals;
 
+import com.defragler.fixiqo.annotaions.*;
 import com.defragler.fixiqo.entities.*;
 import com.defragler.fixiqo.entities.contexts.request.*;
 import com.defragler.fixiqo.entities.enums.*;
 import com.defragler.fixiqo.exceptions.*;
 import com.defragler.fixiqo.exceptions.enums.*;
 import com.defragler.fixiqo.services.interfaces.*;
+import com.defragler.fixiqo.utilities.*;
 import com.defragler.fixiqo.views.controllers.*;
 
 import java.time.*;
@@ -16,48 +18,157 @@ import javafx.fxml.*;
 import javafx.scene.control.*;
 
 public class RequestModalWindowController extends ControllerBase implements IModal {
+    @Inject
+    private LocalizationBinder localizationBinder;
+
+    @Localized("request-modal-window.details-label")
+    @FXML
+    private Label detailsLabel;
+
+    @Localized("request-modal-window.details-date-field")
+    @FXML
+    private Label requestDateLabel;
+    
+    @Localized("request-modal-window.details-date-field")
     @FXML
     private DatePicker detailsDateField;
+
+    @Localized("request-modal-window.details-id-field")
+    @FXML
+    private Label requestIdLabel;
+
+    @Localized("request-modal-window.details-id-field")
     @FXML
     private TextField detailsIdField;
 
+    @Localized("request-modal-window.client-label")
+    @FXML
+    private Label clientsLabel;
+
+    @Localized("request-modal-window.client-name-field")
+    @FXML
+    private Label clientNameLabel;
+
+    @Localized("request-modal-window.client-name-field")
     @FXML
     private ComboBox<Client> clientNameField;
+
+    @Localized("request-modal-window.client-number-field")
+    @FXML
+    private Label clientNumberLabel;
+
+    @Localized("request-modal-window.client-number-field")
     @FXML
     private TextField clientNumberField;
 
+    @Localized("request-modal-window.device-label")
+    @FXML
+    private Label deviceLabel;
+
+    @Localized("request-modal-window.device-type-field")
+    @FXML
+    private Label deviceTypeLabel;
+
+    @Localized("request-modal-window.device-type-field")
     @FXML
     private ComboBox<DeviceTypeEnum> deviceTypeField;
+
+    @Localized("request-modal-window.device-manufacturer-field")
+    @FXML
+    private Label deviceManufacturerLabel;
+
+    @Localized("request-modal-window.device-manufacturer-field")
     @FXML
     private ComboBox<String> deviceBrandField;
+
+    @Localized("request-modal-window.device-model-field")
+    @FXML
+    private Label deviceModelLabel;
+
+    @Localized("request-modal-window.device-model-field")
     @FXML
     private TextField deviceModelField;
+
+    @Localized("request-modal-window.device-serial-field")
+    @FXML
+    private Label deviceSerialLabel;
+
+    @Localized("request-modal-window.device-serial-field")
     @FXML
     private TextField deviceSerialField;
 
+    @Localized("request-modal-window.description-label")
+    @FXML
+    private Label descriptionLabel;
+
+    @Localized("request-modal-window.description-field")
     @FXML
     private TextArea descriptionField;
 
+    @Localized("request-modal-window.accessories-label")
+    @FXML
+    private Label accessoriesLabel;
+
+    @Localized("request-modal-window.status-label")
+    @FXML
+    private Label statusLabel;
+
     @FXML
     private TableView<RequestStatusHistory> statusTable;
-    @FXML
-    private TableColumn<RequestStatusHistory, Long> idColumn;
+
+    @Localized("request-modal-window.status-table-status-column")
     @FXML
     private TableColumn<RequestStatusHistory, Long> statusColumn;
 
+    @Localized("request-modal-window.status-table-date-column")
+    @FXML
+    private TableColumn<RequestStatusHistory, Long> dateColumn;
+
+    @Localized("request-modal-window.options-materials-label")
+    @FXML
+    private Label optionsMaterialsLabel;
+
+    @Localized("request-modal-window.tab-options")
+    @FXML
+    private Tab optionsTab;
+    
     @FXML
     private TableView<Option> optionsTable;
+
+    @Localized("request-modal-window.tab-options-table-name-column")
     @FXML
     private TableColumn<Option, String> optionsNameColumn;
+
+    @Localized("request-modal-window.tab-options-table-price-column")
     @FXML
     private TableColumn<Option, Double> optionsPriceColumn;
 
+    @Localized("request-modal-window.tab-materials")
+    @FXML
+    private Tab materialsTab;
+    
     @FXML
     private TableView<Part> materialsTable;
+
+    @Localized("request-modal-window.tab-materials-table-name-column")
     @FXML
     private TableColumn<Part, String> materialsNameColumn;
+
+    @Localized("request-modal-window.tab-materials-table-price-column")
     @FXML
     private TableColumn<Part, Double> materialsPriceColumn;
+
+    @Localized("request-modal-window.total-label")
+    @FXML
+    private Label totalLabel;
+
+    @Localized("request-modal-window.save-button")
+    @FXML
+    private Button saveButton;
+
+    @Localized("request-modal-window.cancel-button")
+    @FXML
+    private Button cancelButton;
 
     private IRequestsService requestsService;
     private IClientsService clientsService;
@@ -75,6 +186,7 @@ public class RequestModalWindowController extends ControllerBase implements IMod
         requestsService = context.get(IRequestsService.class);
         clientsService = context.get(IClientsService.class);
         deviceService = context.get(IDeviceService.class);
+        localizationBinder.bind(this);
 
         clients = clientsService.getAll();
         devices = deviceService.getAll();
@@ -97,14 +209,14 @@ public class RequestModalWindowController extends ControllerBase implements IMod
     }
 
     private void initTables() {
-        idColumn.setCellValueFactory(c -> new javafx.beans.property.SimpleLongProperty(c.getValue().getId()).asObject());
+        dateColumn.setCellValueFactory(c -> new javafx.beans.property.SimpleLongProperty(c.getValue().getId()).asObject());
         statusColumn.setCellValueFactory(c -> new javafx.beans.property.SimpleLongProperty(c.getValue().getStatusId()).asObject());
 
-//        optionsNameColumn.setCellValueFactory(c -> new javafx.beans.property.SimpleStringProperty(c.getValue().getName()));
-//        optionsPriceColumn.setCellValueFactory(c -> new javafx.beans.property.SimpleDoubleProperty(c.getValue().getPrice()).asObject());
-//
-//        materialsNameColumn.setCellValueFactory(c -> new javafx.beans.property.SimpleStringProperty(c.getValue().getName()));
-//        materialsPriceColumn.setCellValueFactory(c -> new javafx.beans.property.SimpleDoubleProperty(c.getValue().getPrice()).asObject());
+        optionsNameColumn.setCellValueFactory(c -> new javafx.beans.property.SimpleStringProperty(c.getValue().getDescription()));
+        optionsPriceColumn.setCellValueFactory(c -> new javafx.beans.property.SimpleDoubleProperty(c.getValue().getPrice()).asObject());
+
+        materialsNameColumn.setCellValueFactory(c -> new javafx.beans.property.SimpleStringProperty(c.getValue().getDescription()));
+        materialsPriceColumn.setCellValueFactory(c -> new javafx.beans.property.SimpleDoubleProperty(c.getValue().getPrice()).asObject());
     }
 
     private void loadData(Request r) {

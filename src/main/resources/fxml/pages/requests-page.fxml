@@ -31,13 +31,13 @@
     <!-- Control Panel -->
     <HBox alignment="CENTER_RIGHT" spacing="5.0">
       <HBox alignment="CENTER_RIGHT" spacing="2.0">
-        <Button mnemonicParsing="false" onAction="#add" text="Add"/>
-        <Button mnemonicParsing="false" onAction="#edit" text="Edit"/>
-        <Button mnemonicParsing="false" onAction="#delete" text="Delete"/>
+        <Button fx:id="addButton" mnemonicParsing="false" onAction="#add" text="Add"/>
+        <Button fx:id="editButton" mnemonicParsing="false" onAction="#edit" text="Edit"/>
+        <Button fx:id="deleteButton" mnemonicParsing="false" onAction="#delete" text="Delete"/>
       </HBox>
       <HBox spacing="2.0">
         <TextField fx:id="searchField" promptText="Search"/>
-        <Button mnemonicParsing="false" onAction="#search" text="Search"/>
+        <Button fx:id="searchButton" mnemonicParsing="false" onAction="#search" text="Search"/>
       </HBox>
     </HBox>
 

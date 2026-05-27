@@ -6,6 +6,7 @@ import com.defragler.fixiqo.exceptions.enums.*;
 import com.defragler.fixiqo.services.interfaces.*;
 
 import java.lang.reflect.*;
+
 import javafx.scene.control.*;
 import javafx.scene.text.*;
 
@@ -17,16 +18,16 @@ import javafx.scene.text.*;
  *
  * <p>Supported controls:
  * <ul>
- *     <li>{@link javafx.scene.control.Labeled} → textProperty()</li>
- *     <li>{@link javafx.scene.control.TextInputControl} → promptTextProperty()</li>
- *     <li>{@link javafx.scene.text.Text} → textProperty()</li>
- * </ul>
- *
- * <p>Limitations:
- * <ul>
- *     <li>Binding is one-time and not re-scanned dynamically</li>
- *     <li>Unsupported node types throw {@link UtilityException}</li>
- *     <li>Relies on reflection and requires accessible fields</li>
+ *     <li>Labeled → textProperty()</li>
+ *     <li>TextInputControl → promptTextProperty()</li>
+ *     <li>Text → textProperty()</li>
+ *     <li>TableColumn → textProperty()</li>
+ *     <li>TreeTableColumn → textProperty()</li>
+ *     <li>ComboBoxBase → promptTextProperty()</li>
+ *     <li>ChoiceBox → accessibleTextProperty()</li>
+ *     <li>MenuItem → textProperty()</li>
+ *     <li>Tab → textProperty()</li>
+ *     <li>Tooltip → textProperty()</li>
  * </ul>
  */
 public final class LocalizationBinder {
@@ -34,45 +35,134 @@ public final class LocalizationBinder {
     private final ILocalizationService localizationService;
 
     /**
-     * Creates a new LocalizationBinder instance for a given LocalizationService.
+     * Creates a new LocalizationBinder instance.
      *
-     * @param localizationService the service providing localized string properties
+     * @param localizationService localization service
      */
     public LocalizationBinder(ILocalizationService localizationService) {
         this.localizationService = localizationService;
     }
 
     /**
-     * Automatically binds all fields annotated with @Localized in the given controller
-     * to the corresponding StringProperty from LocalizationService.
+     * Automatically binds all fields annotated with @Localized
+     * inside the specified controller.
      *
-     * Supports Label, Button, TextField, PasswordField, Text, Hyperlink, etc.
-     *
-     * @param controller the controller instance to process
+     * @param controller controller instance
      */
     public void bind(Object controller) {
         for (Field field : controller.getClass().getDeclaredFields()) {
-            if (field.isAnnotationPresent(Localized.class)) {
-                field.setAccessible(true);
-                Localized annotation = field.getAnnotation(Localized.class);
-                String key = annotation.value();
+            if (!field.isAnnotationPresent(Localized.class)) continue;
 
-                try {
-                    Object node = field.get(controller);
+            field.setAccessible(true);
 
-                    if (node instanceof Labeled labeled) {
-                        labeled.textProperty().bind(localizationService.getStringProperty(key));
-                    } else if (node instanceof TextInputControl input) {
-                        input.promptTextProperty().bind(localizationService.getStringProperty(key));
-                    } else if (node instanceof Text text) {
-                        text.textProperty().bind(localizationService.getStringProperty(key));
-                    } else {
-                        throw new UtilityException(ExceptionLevel.ERROR,"Unsupported node type for localization: " + node.getClass());
-                    }
+            Localized annotation = field.getAnnotation(Localized.class);
+            String key = annotation.value();
+            try {
+                Object node = field.get(controller);
 
-                } catch (IllegalAccessException e) {
-                    throw new UtilityException(ExceptionLevel.ERROR, "Localization binding failed", e);
+                if (node == null) {
+                    continue;
                 }
+
+                var property = localizationService.getStringProperty(key);
+
+                /*
+                 * Standard labeled controls:
+                 * Label, Button, CheckBox, RadioButton, Hyperlink, etc.
+                 */
+                if (node instanceof Labeled labeled) {
+                    labeled.textProperty().bind(property);
+                }
+
+                /*
+                 * TextField, PasswordField, TextArea, etc.
+                 */
+                else if (node instanceof TextInputControl input) {
+                    input.promptTextProperty().bind(property);
+                }
+
+                /*
+                 * javafx.scene.text.Text
+                 */
+                else if (node instanceof Text text) {
+                    text.textProperty().bind(property);
+                }
+
+                /*
+                 * TableView columns
+                 */
+                else if (node instanceof TableColumn<?, ?> tableColumn) {
+                    tableColumn.textProperty().bind(property);
+                }
+
+                /*
+                 * TreeTableView columns
+                 */
+                else if (node instanceof TreeTableColumn<?, ?> treeTableColumn) {
+                    treeTableColumn.textProperty().bind(property);
+                }
+
+                /*
+                 * ComboBox / DatePicker / Spinner
+                 */
+                else if (node instanceof ComboBoxBase<?> comboBoxBase) {
+                    comboBoxBase.promptTextProperty().bind(property);
+                }
+
+                /*
+                 * ChoiceBox
+                 */
+                else if (node instanceof ChoiceBox<?> choiceBox) {
+                    choiceBox.accessibleTextProperty().bind(property);
+                }
+
+                /*
+                 * Menu / MenuItem
+                 */
+                else if (node instanceof MenuItem menuItem) {
+                    menuItem.textProperty().bind(property);
+                }
+
+                /*
+                 * Tabs
+                 */
+                else if (node instanceof Tab tab) {
+                    tab.textProperty().bind(property);
+                }
+
+                /*
+                 * Tooltip
+                 */
+                else if (node instanceof Tooltip tooltip) {
+                    tooltip.textProperty().bind(property);
+                }
+
+                /*
+                 * TitledPane
+                 */
+                else if (node instanceof TitledPane titledPane) {
+                    titledPane.textProperty().bind(property);
+                }
+
+                /*
+                 * Accordion
+                 */
+                else if (node instanceof Accordion accordion) {
+                    for (TitledPane pane : accordion.getPanes()) {
+                        if (pane.getId() != null) {
+                            pane.textProperty().bind(
+                                  localizationService.getStringProperty(pane.getId())
+                            );
+                        }
+                    }
+                }
+
+                else {
+                    throw new UtilityException(ExceptionLevel.ERROR, "Unsupported node type for localization: " + node.getClass().getName());
+                }
+
+            } catch (IllegalAccessException e) {
+                throw new UtilityException(ExceptionLevel.ERROR, "Localization binding failed for field: " + field.getName(), e);
             }
         }
     }

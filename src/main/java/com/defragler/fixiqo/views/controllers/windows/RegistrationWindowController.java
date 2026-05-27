@@ -1,6 +1,7 @@
 package com.defragler.fixiqo.views.controllers.windows;
 
 import com.defragler.fixiqo.annotaions.Inject;
+import com.defragler.fixiqo.annotaions.Localized;
 import com.defragler.fixiqo.entities.*;
 import com.defragler.fixiqo.entities.contexts.*;
 import com.defragler.fixiqo.exceptions.*;
@@ -29,16 +30,48 @@ public class RegistrationWindowController extends ControllerBase {
     @FXML
     private StackPane root;
 
+    @Localized("registration-window.registration-message")
+    @FXML
+    private Label registrationHeader;
+
+    @Localized("registration-window.username-field")
+    @FXML
+    private Label usernameLabel;
+
+    @Localized("registration-window.username-field")
     @FXML
     private TextField usernameField;
+
+    @Localized("registration-window.password-field")
+    @FXML
+    private Label passwordLabel;
+
+    @Localized("registration-window.password-field")
     @FXML
     private PasswordField passwordField;
+
+    @Localized("registration-window.email-field")
+    @FXML
+    private Label emailLabel;
+
+    @Localized("registration-window.email-field")
     @FXML
     private TextField emailField;
+
     @FXML
     private Label errorLabel;
+
+    @Localized("registration-window.registration-button")
     @FXML
     private Button signUpButton;
+
+    @Localized("registration-window.login-label")
+    @FXML
+    private Label loginLabel;
+
+    @Localized("registration-window.login-hyperlink")
+    @FXML
+    private Hyperlink loginHyperlink;
     
     private IModalService modalService;
     private IValidationService validationService;

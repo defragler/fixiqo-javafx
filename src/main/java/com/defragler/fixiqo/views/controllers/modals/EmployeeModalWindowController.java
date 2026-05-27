@@ -1,12 +1,13 @@
 package com.defragler.fixiqo.views.controllers.modals;
 
+import com.defragler.fixiqo.annotaions.*;
 import com.defragler.fixiqo.entities.*;
 import com.defragler.fixiqo.entities.contexts.employee.*;
 import com.defragler.fixiqo.entities.enums.*;
-import com.defragler.fixiqo.exceptions.ServiceException;
-import com.defragler.fixiqo.exceptions.enums.ExceptionLevel;
+import com.defragler.fixiqo.exceptions.*;
+import com.defragler.fixiqo.exceptions.enums.*;
 import com.defragler.fixiqo.services.interfaces.*;
-import com.defragler.fixiqo.utilities.ImageConverter;
+import com.defragler.fixiqo.utilities.*;
 import com.defragler.fixiqo.views.controllers.*;
 
 import java.io.*;
@@ -16,25 +17,86 @@ import javafx.scene.image.*;
 import javafx.stage.*;
 
 public class EmployeeModalWindowController  extends ControllerBase implements IModal {
+    @Inject
+    private LocalizationBinder localizationBinder;
+
+    @Localized("employee-modal-window.avatar-label")
+    @FXML
+    private Label avatarLabel;
+    
     @FXML
     private ImageView avatarPreview;
+    
+    @Localized("employee-modal-window.load-image-button")
+    @FXML
+    private Button loadImageButton;
+    
+    @Localized("employee-modal-window.account-label")
+    @FXML
+    private Label accountLabel;
+    
+    @Localized("employee-modal-window.username-field")
+    @FXML
+    private Label usernameLabel;
+
+    @Localized("employee-modal-window.username-field")
     @FXML
     private TextField usernameField;
+    
+    @Localized("employee-modal-window.password-field")
+    @FXML
+    private Label passwordLabel;
+
+    @Localized("employee-modal-window.password-field")
     @FXML
     private PasswordField passwordField;
+    
+    @Localized("employee-modal-window.email-field")
+    @FXML
+    private Label emailLabel;
+
+    @Localized("employee-modal-window.email-field")
     @FXML
     private TextField emailField;
+
+    @Localized("employee-modal-window.role-field")
+    @FXML
+    private Label roleLabel;
+    
+    @Localized("employee-modal-window.role-field")
     @FXML
     private ComboBox<UserRoleEnum> roleField;
     
+    @Localized("employee-modal-window.requests-label")
+    @FXML
+    private Label requestsLabel;
+    
     @FXML
     private TableView requestsTable;
+
+    @Localized("employee-modal-window.table-request-id-column")
     @FXML
     private TableColumn requestsIdColumn;
+
+    @Localized("employee-modal-window.table-request-status-column")
     @FXML
     private TableColumn requestsStatusColumn;
+
+    @Localized("employee-modal-window.table-request-date-column")
     @FXML
     private TableColumn requestsDateColumn;
+
+    @Localized("employee-modal-window.actions-label")
+    @FXML
+    private Label actionsLabel;
+
+    @Localized("employee-modal-window.save-button")
+    @FXML
+    private Button saveButton;
+
+    @Localized("employee-modal-window.cancel-button")
+    @FXML
+    private Button cancelButton;
 
     private IUserService userService;
     private IImageService imageService;
@@ -46,6 +108,7 @@ public class EmployeeModalWindowController  extends ControllerBase implements IM
     protected void onInit() {
         userService = context.get(IUserService.class);
         imageService = context.get(IImageService.class);
+        localizationBinder.bind(this);
         
         roleField.getItems().setAll(UserRoleEnum.values());
         roleField.setCellFactory(cb -> new ListCell<>() {

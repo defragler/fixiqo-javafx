@@ -1,9 +1,11 @@
 package com.defragler.fixiqo.views.controllers.modals;
 
+import com.defragler.fixiqo.annotaions.*;
 import com.defragler.fixiqo.entities.*;
 import com.defragler.fixiqo.entities.contexts.client.*;
 import com.defragler.fixiqo.entities.enums.*;
 import com.defragler.fixiqo.services.interfaces.*;
+import com.defragler.fixiqo.utilities.*;
 import com.defragler.fixiqo.views.controllers.*;
 
 import java.time.*;
@@ -14,27 +16,74 @@ import javafx.fxml.*;
 import javafx.scene.control.*;
 
 public class ClientModalWindowController extends ControllerBase implements IModal {
+    @Inject
+    private LocalizationBinder localizationBinder;
+
+    @Localized("client-modal-window.client-label")
+    @FXML
+    private Label clientLabel;
+    
+    @Localized("client-modal-window.name-field")
+    @FXML
+    private Label clientNameLabel;
+    
+    @Localized("client-modal-window.name-field")
     @FXML
     private TextField clientNameField;
+
+    @Localized("client-modal-window.number-field")
+    @FXML
+    private Label clientNumberLabel;
+
+    @Localized("client-modal-window.number-field")
     @FXML
     private TextField clientNumberField;
+    
+    @Localized("client-modal-window.devices-label")
+    @FXML
+    private Label devicesLabel;
 
     @FXML
     private TableView<Device> devicesTable;
+
+    @Localized("client-modal-window.table-device-manufacturer-column")
     @FXML
     private TableColumn<Device, String> deviceManufacturerColumn;
+
+    @Localized("client-modal-window.table-device-model-column")
     @FXML
     private TableColumn<Device, String> deviceModelColumn;
     
+    @Localized("client-modal-window.requests-label")
+    @FXML
+    private Label requestsLabel;
 
     @FXML
     private TableView<Request> requestsTable;
+
+    @Localized("client-modal-window.table-request-id-column")
     @FXML
     private TableColumn<Request, Number> requestsIdColumn;
+
+    @Localized("client-modal-window.table-request-status-column")
     @FXML
     private TableColumn<Request, String> requestsStatusColumn;
+
+    @Localized("client-modal-window.table-request-date-column")
     @FXML
     private TableColumn<Request, String> requestsDateColumn;
+
+    @Localized("client-modal-window.actions-label")
+    @FXML
+    private Label actionsLabel;
+
+    @Localized("client-modal-window.save-button")
+    @FXML
+    private Button saveButton;
+
+    @Localized("client-modal-window.cancel-button")
+    @FXML
+    private Button cancelButton;
 
     private IClientsService clientsService;
     private IDeviceService deviceService;
@@ -49,6 +98,7 @@ public class ClientModalWindowController extends ControllerBase implements IModa
         clientsService = context.get(IClientsService.class);
         deviceService = context.get(IDeviceService.class);
         requestsService = context.get(IRequestsService.class);
+        localizationBinder.bind(this);
 
         initTables();
     }

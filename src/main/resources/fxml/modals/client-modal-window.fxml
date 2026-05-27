@@ -47,12 +47,12 @@
         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
       </padding>
 
-      <Label opacity="0.5" text="Client"/>
-      <Label text="Name" GridPane.halignment="RIGHT" GridPane.rowIndex="1"/>
+      <Label fx:id="clientLabel" opacity="0.5" text="Client"/>
+      <Label fx:id="clientNameLabel" text="Name" GridPane.halignment="RIGHT" GridPane.rowIndex="1"/>
       <TextField fx:id="clientNameField" promptText="Full Name" GridPane.columnIndex="1"
         GridPane.rowIndex="1"/>
 
-      <Label text="Number" GridPane.halignment="RIGHT" GridPane.rowIndex="2"/>
+      <Label fx:id="clientNumberLabel" text="Number" GridPane.halignment="RIGHT" GridPane.rowIndex="2"/>
       <TextField fx:id="clientNumberField" promptText="Phone Number" GridPane.columnIndex="1"
         GridPane.rowIndex="2"/>
     </GridPane>
@@ -71,7 +71,7 @@
         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
       </padding>
 
-      <Label opacity="0.5" text="Devices"/>
+      <Label fx:id="devicesLabel" opacity="0.5" text="Devices"/>
       <TableView fx:id="devicesTable" GridPane.rowIndex="1">
         <columns>
           <TableColumn fx:id="deviceManufacturerColumn" prefWidth="150.0" text="Manufacturer"/>
@@ -97,7 +97,7 @@
         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
       </padding>
 
-      <Label opacity="0.5" text="Requests"/>
+      <Label fx:id="requestsLabel" opacity="0.5" text="Requests"/>
       <TableView fx:id="requestsTable" GridPane.rowIndex="1">
         <columns>
           <TableColumn fx:id="requestsIdColumn" prefWidth="40.0" text="№"/>
@@ -125,11 +125,11 @@
         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
       </padding>
 
-      <Label opacity="0.5" text="Actions"/>
+      <Label fx:id="actionsLabel" opacity="0.5" text="Actions"/>
       <HBox alignment="CENTER" spacing="5.0" GridPane.rowIndex="2">
-        <Button defaultButton="true" mnemonicParsing="false" onAction="#save" prefWidth="90.0"
+        <Button fx:id="saveButton" defaultButton="true" mnemonicParsing="false" onAction="#save" prefWidth="90.0"
           text="Save"/>
-        <Button cancelButton="true" mnemonicParsing="false" onAction="#cancel" prefWidth="90.0"
+        <Button fx:id="cancelButton" cancelButton="true" mnemonicParsing="false" onAction="#cancel" prefWidth="90.0"
           text="Cancel"/>
       </HBox>
     </GridPane>

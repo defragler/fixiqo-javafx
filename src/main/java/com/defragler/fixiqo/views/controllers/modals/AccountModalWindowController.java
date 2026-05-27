@@ -1,5 +1,6 @@
 package com.defragler.fixiqo.views.controllers.modals;
 
+import com.defragler.fixiqo.annotaions.*;
 import com.defragler.fixiqo.entities.*;
 import com.defragler.fixiqo.entities.contexts.*;
 import com.defragler.fixiqo.exceptions.*;
@@ -14,16 +15,62 @@ import javafx.scene.image.*;
 import javafx.stage.*;
 
 public class AccountModalWindowController extends ControllerBase implements IModal {
+    @Inject
+    private LocalizationBinder localizationBinder;
+
+    @Localized("account-modal-window.avatar-label")
+    @FXML
+    private Label avatarLabel;
+    
     @FXML
     private ImageView avatarPreview;
+    
+    @Localized("account-modal-window.load-image-button")
+    @FXML
+    private Button loadImageButton;
+    
+    @Localized("account-modal-window.account-label")
+    @FXML
+    private Label accountLabel;
+    
+    @Localized("account-modal-window.username-field")
+    @FXML
+    private Label usernameLabel;
+    
+    @Localized("account-modal-window.username-field")
     @FXML
     private TextField usernameField;
+    
+    @Localized("account-modal-window.password-field")
+    @FXML
+    private Label passwordLabel;
+    
+    @Localized("account-modal-window.password-field")
     @FXML
     private PasswordField passwordField;
+    
+    @Localized("account-modal-window.email-field")
+    @FXML
+    private Label emailLabel;
+    
+    @Localized("account-modal-window.email-field")
     @FXML
     private TextField emailField;
+    
     @FXML
     private Label errorLabel;
+    
+    @Localized("account-modal-window.actions-label")
+    @FXML
+    private Label actionsLabel;
+    
+    @Localized("account-modal-window.save-button")
+    @FXML
+    private Button saveButton;
+    
+    @Localized("account-modal-window.cancel-button")
+    @FXML
+    private Button cancelButton;
 
     private IUserService userService;
     private IImageService imageService;
@@ -35,6 +82,7 @@ public class AccountModalWindowController extends ControllerBase implements IMod
     protected void onInit() {
         userService = context.get(IUserService.class);
         imageService = context.get(IImageService.class);
+        localizationBinder.bind(this);
     }
 
     @Override

@@ -1,10 +1,12 @@
 package com.defragler.fixiqo.views.controllers.modals;
 
+import com.defragler.fixiqo.annotaions.*;
 import com.defragler.fixiqo.entities.*;
 import com.defragler.fixiqo.entities.contexts.*;
 import com.defragler.fixiqo.exceptions.*;
 import com.defragler.fixiqo.services.enums.*;
 import com.defragler.fixiqo.services.interfaces.*;
+import com.defragler.fixiqo.utilities.*;
 import com.defragler.fixiqo.views.controllers.*;
 
 import javafx.util.*;
@@ -14,8 +16,22 @@ import javafx.fxml.*;
 import javafx.scene.control.*;
 
 public class VerificationModalWindowController extends ControllerBase implements IModal {
+    @Inject
+    private LocalizationBinder localizationBinder;
+    
+    @Localized("verification-modal-window.code-field")
+    @FXML
+    private Label codeLabel;
+
+    @Localized("verification-modal-window.code-field")
     @FXML
     private TextField codeField;
+    
+    @Localized("verification-modal-window.confirm-button")
+    @FXML
+    private Button confirmButton;
+
+    @Localized("verification-modal-window.resend-code-button")
     @FXML
     private Hyperlink resendLink;
 
@@ -29,6 +45,7 @@ public class VerificationModalWindowController extends ControllerBase implements
     protected void onInit() {
         verificationService = context.get(IVerificationService.class);
         registrationService = context.get(IRegistrationService.class);
+        localizationBinder.bind(this);
     }
 
     @Override

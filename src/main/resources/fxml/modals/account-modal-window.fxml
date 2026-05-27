@@ -44,7 +44,7 @@
         <RowConstraints vgrow="ALWAYS"/>
       </rowConstraints>
 
-      <Label opacity="0.5" text="Avatar"/>
+      <Label fx:id="avatarLabel" opacity="0.5" text="Avatar"/>
       <ImageView fx:id="avatarPreview"
         fitWidth="200"
         fitHeight="200"
@@ -53,7 +53,7 @@
         GridPane.rowIndex="1"/>
     </GridPane>
 
-    <Button mnemonicParsing="false" onAction="#loadImage" text="Load image"
+    <Button fx:id="loadImageButton" mnemonicParsing="false" onAction="#loadImage" text="Load image"
       GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP"/>
 
     <Separator orientation="VERTICAL" GridPane.columnIndex="1" GridPane.rowSpan="2"/>
@@ -68,18 +68,18 @@
         <RowConstraints vgrow="ALWAYS"/>
       </rowConstraints>
 
-      <Label opacity="0.5" text="Account"/>
+      <Label fx:id="accountLabel" opacity="0.5" text="Account"/>
       <VBox alignment="CENTER" fillWidth="false" spacing="15.0" GridPane.rowIndex="1">
         <VBox alignment="CENTER_LEFT" fillWidth="false" spacing="2.0">
-          <Label alignment="CENTER" text="Username"/>
+          <Label fx:id="usernameLabel" alignment="CENTER" text="Username"/>
           <TextField fx:id="usernameField" promptText="Username"/>
         </VBox>
         <VBox alignment="CENTER_LEFT" fillWidth="false" spacing="2.0">
-          <Label text="Password"/>
+          <Label fx:id="passwordLabel" text="Password"/>
           <PasswordField fx:id="passwordField" promptText="Password"/>
         </VBox>
         <VBox alignment="CENTER_LEFT" fillWidth="false" spacing="2.0">
-          <Label text="Email"/>
+          <Label fx:id="emailLabel" text="Email"/>
           <TextField fx:id="emailField" promptText="Email"/>
         </VBox>
         <Label fx:id="errorLabel" alignment="CENTER" contentDisplay="CENTER" opacity="0"
@@ -97,13 +97,13 @@
         <RowConstraints vgrow="ALWAYS"/>
       </rowConstraints>
 
+      <Label fx:id="actionsLabel" opacity="0.5" text="Actions"/>
       <HBox alignment="CENTER" spacing="5.0" GridPane.rowIndex="1">
-        <Button defaultButton="true" mnemonicParsing="false" onAction="#save" prefWidth="100.0"
+        <Button fx:id="saveButton" defaultButton="true" mnemonicParsing="false" onAction="#save" prefWidth="100.0"
           text="Save"/>
-        <Button cancelButton="true" mnemonicParsing="false" onAction="#cancel" prefWidth="100.0"
+        <Button fx:id="cancelButton" cancelButton="true" mnemonicParsing="false" onAction="#cancel" prefWidth="100.0"
           text="Cancel"/>
       </HBox>
-      <Label opacity="0.5" text="Actions"/>
     </GridPane>
   </GridPane>
 </AnchorPane>

@@ -1,7 +1,10 @@
 package com.defragler.fixiqo.views.controllers.pages;
 
+import atlantafx.base.controls.*;
+import com.defragler.fixiqo.annotaions.*;
 import com.defragler.fixiqo.services.enums.*;
 import com.defragler.fixiqo.services.interfaces.*;
+import com.defragler.fixiqo.utilities.*;
 import com.defragler.fixiqo.views.controllers.*;
 
 import java.util.*;
@@ -13,15 +16,44 @@ import javafx.scene.control.*;
 import javafx.stage.*;
 
 public class SettingsPageController extends ControllerBase implements IRoutable {
+    @Inject
+    private LocalizationBinder localizationBinder;
+
+    @Localized("settings-page.language-field")
+    @FXML
+    private Label languageLabel;
+
+    @Localized("settings-page.language-field")
     @FXML
     private ComboBox<Locale> languageField;
-    
+
+    @Localized("settings-page.theme-label")
+    @FXML
+    private Label themeLabel;
+
+    @Localized("settings-page.theme-switch-light")
     @FXML
     private ToggleButton lightThemeButton;
+
+    @Localized("settings-page.theme-switch-auto")
     @FXML
     private ToggleButton autoThemeButton;
+
+    @Localized("settings-page.theme-switch-dark")
     @FXML
     private ToggleButton darkThemeButton;
+
+    @Localized("settings-page.account-label")
+    @FXML
+    private Label accountLabel;
+
+    @Localized("settings-page.logout-button")
+    @FXML
+    private Button logoutButton;
+
+    @Localized("settings-page.auto-login-switch")
+    @FXML
+    private ToggleSwitch autologinToggle;
 
     private ILocalizationService localizationService;
     private ISessionService sessionService;
@@ -47,6 +79,7 @@ public class SettingsPageController extends ControllerBase implements IRoutable 
         sessionService = context.get(ISessionService.class);
         themeService = context.get(IThemeService.class);
         localizationService = context.get(ILocalizationService.class);
+        localizationBinder.bind(this);
 
         themeGroup = new ToggleGroup();
 

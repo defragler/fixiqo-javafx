@@ -1,6 +1,7 @@
 package com.defragler.fixiqo.views.controllers.windows;
 
 import com.defragler.fixiqo.annotaions.Inject;
+import com.defragler.fixiqo.annotaions.Localized;
 import com.defragler.fixiqo.entities.*;
 import com.defragler.fixiqo.entities.contexts.*;
 import com.defragler.fixiqo.entities.contexts.client.*;
@@ -46,20 +47,35 @@ public class MainWindowController extends ControllerBase {
     @FXML
     private Pane pointer;
 
+    @Localized("main-window.home-page-button")
     @FXML
     private ToggleButton homeButton;
+    
+    @Localized("main-window.clients-page-button")
     @FXML
     private ToggleButton clientsButton;
+    
+    @Localized("main-window.requests-page-button")
     @FXML
     private ToggleButton requestsButton;
+    
+    @Localized("main-window.employees-page-button")
     @FXML
     private ToggleButton employeesButton;
+    
+    @Localized("main-window.browser-page-button")
     @FXML
     private ToggleButton browserButton;
+    
+    @Localized("main-window.storage-page-button")
     @FXML
     private ToggleButton storageButton;
+    
+    @Localized("main-window.settings-page-button")
     @FXML
     private ToggleButton settingsButton;
+    
+    @Localized("main-window.information-page-button")
     @FXML
     private ToggleButton informationButton;
 
